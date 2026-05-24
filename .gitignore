@@ -1,0 +1,92 @@
+# ==================== 敏感配置（切勿提交） ====================
+.env
+.env.*
+!.env.example
+.env.backup
+.env.local
+.env.*.local
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==================== 虚拟环境 ====================
+.venv/
+venv/
+ENV/
+env/
+
+# ==================== IDE / 编辑器 ====================
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ==================== 系统文件 ====================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ==================== 日志与临时文件 ====================
+*.log
+logs/
+temp-files/
+*.tmp
+*.temp
+.cache/
+
+# ==================== 本地文档产物（解析/分块输出，体积大） ====================
+doc/out/
+doc/out_chunks/
+# 原始 PDF 样本（勿提交）
+doc/**/*.pdf
+*.pdf
+
+# ==================== 模型与大数据（本地路径，勿入库） ====================
+# 若项目目录内有模型权重目录，可在此追加
+# models/
+# *.pt
+# *.bin
+# *.safetensors
+
+# ==================== Jupyter ====================
+.ipynb_checkpoints/
+
+# ==================== 其他 ====================
+*.bak
+*.orig
