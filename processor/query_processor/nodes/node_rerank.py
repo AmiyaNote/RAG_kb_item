@@ -5,6 +5,7 @@ from processor.query_processor.base import NodeBase
 from processor.query_processor.state import QueryGraphState
 from utils.json_format_utils import serialize_json
 from utils.reranker_http_utils import rerank_documents
+from utils.task_utils import add_done_task
 
 # -----------------------------
 # Rerank / TopK 全局常量
@@ -46,7 +47,7 @@ class NodeRerank(NodeBase):
 
         # 4. 更新state
         state['reranked_docs'] = cutoff_docs
-
+        add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
         # 5. 返回state
         return state
 

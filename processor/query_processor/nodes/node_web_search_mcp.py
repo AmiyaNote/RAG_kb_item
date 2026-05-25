@@ -8,6 +8,7 @@ from config.bailian_mcp_config import mcp_config
 from processor.query_processor.base import NodeBase
 from processor.query_processor.state import QueryGraphState
 from utils.json_format_utils import serialize_json
+from utils.task_utils import add_done_task
 
 
 class NodeWebSearchMcp(NodeBase):
@@ -33,6 +34,8 @@ class NodeWebSearchMcp(NodeBase):
                     {"title": title, "url": url, "snippet": snippet})
 
         if web_docs:
+            add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
+
             return {"web_search_docs": web_docs}
 
         return {}

@@ -4,6 +4,7 @@ from typing import Optional, TypeVar
 import logger
 
 from processor.import_processor.import_config import ImportConfig, get_config
+from utils.task_utils import add_done_task, add_running_task
 
 
 T = TypeVar("T")
@@ -21,9 +22,14 @@ class NodeBase(ABC):
 
         try:
             self.logger.info(f"--- {self.name} 开始啦 ---")
+            # 开始：记录节点运行状态
+            add_running_task(state['session_id'], self.name, state.get("is_stream"))
+
             result = self.process(state)
 
             self.logger.info(f"--- {self.name} 完成啦 ---")
+            # 此处加任务追踪，多路搜索节点无法获取session_id，因此需要在process内部处理
+            # add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
 
             return result
 
@@ -34,4 +40,3 @@ class NodeBase(ABC):
     @abstractmethod
     def process(self, state: T) -> T:
         pass
-

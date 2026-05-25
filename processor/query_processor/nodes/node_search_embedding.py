@@ -4,6 +4,7 @@ from processor.query_processor.base import NodeBase, T
 from processor.query_processor.state import QueryGraphState
 from utils.embedding_utils import generate_embeddings
 from utils.milvus_utils import create_hybrid_search_requests, get_milvus_client, hybrid_search
+from utils.task_utils import add_done_task
 
 
 class NodeSearchEmbedding(NodeBase):
@@ -67,7 +68,8 @@ class NodeSearchEmbedding(NodeBase):
                 ranker_weights=(0.8, 0.2),  # 稠/稀疏向量评分权重配比，
                 output_fields=["chunk_id", "content", "item_name"]  # 指定返回的业务字段
             )
-
+            add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
+            
             # 7、构造并返回结果：若检索结果非空，取res[0]，否则返回空列表
             return {
                 "embedding_chunks": res[0] if res else []

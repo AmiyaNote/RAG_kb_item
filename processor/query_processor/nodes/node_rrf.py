@@ -4,6 +4,7 @@ from typing import List, Dict, Any, Tuple
 from processor.query_processor.base import NodeBase
 from processor.query_processor.state import QueryGraphState
 from utils.json_format_utils import serialize_json
+from utils.task_utils import add_done_task
 
 
 class NodeRrf(NodeBase):
@@ -37,6 +38,7 @@ class NodeRrf(NodeBase):
 
         state['rrf_chunks'] = rrf_chunks
 
+        add_done_task(state.get("session_id"),self.name, state.get("is_stream"))
         return state
 
     def _rrf_merge(self, rrf_inputs, k: int = 60, max_results: int = None) -> List[Tuple[Dict[str, Any], float]]:

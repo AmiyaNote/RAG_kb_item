@@ -12,7 +12,7 @@ from tool.logger import setup_logging
 from utils.llm_utils import get_llm_client
 from utils.mongo_history_utils import save_chat_message
 from utils.sse_utils import push_to_session, SSEEvent
-from utils.task_utils import set_task_result, add_done_task
+from utils.task_utils import TASK_STATUS_COMPLETED, set_task_result, add_done_task, update_task_status
 
 MAX_CONTEXT_CHARS = 2000
 
@@ -233,6 +233,7 @@ class NodeAnswerOutput(NodeBase):
                         # 将增量内容放入队列
                         push_to_session(
                             session_id, SSEEvent.DELTA, {"delta": delta})
+                update_task_status(session_id, TASK_STATUS_COMPLETED, is_stream)
 
                 self.logger.info(f"流式输出完成，总长度: {len(final_text)}")
 

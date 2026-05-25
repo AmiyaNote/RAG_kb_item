@@ -8,6 +8,7 @@ from processor.query_processor.state import QueryGraphState
 from utils.embedding_utils import generate_embeddings
 from utils.llm_utils import get_llm_client
 from utils.milvus_utils import create_hybrid_search_requests, get_milvus_client, hybrid_search
+from utils.task_utils import add_done_task
 
 
 class NodeSearchEmbeddingHyde(NodeBase):
@@ -36,7 +37,7 @@ class NodeSearchEmbeddingHyde(NodeBase):
                 hyde_doc=hyde_doc,
                 item_names=item_names
             )
-
+            add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
             return {
                 "hyde_embedding_chunks": res,
                 "hyde_doc": hyde_doc,
@@ -73,7 +74,6 @@ class NodeSearchEmbeddingHyde(NodeBase):
             embeddings = generate_embeddings([combined_text])
             dense_vec = embeddings.get("dense")[0]
             sparse_vec = embeddings.get("sparse")[0]
-
 
             # 处理 item_names 中的引号，防止注入或语法错误
             expr = None
